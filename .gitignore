@@ -103,3 +103,6 @@ requirements-docker.txt
 setup.py
 test.cfg
 test.html
+/lib64
+/.postgres
+/.coverage
