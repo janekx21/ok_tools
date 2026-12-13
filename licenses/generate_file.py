@@ -9,12 +9,18 @@ import io
 import os
 import subprocess
 import tempfile
+import shutil
 
 
 # find out fields using
 # pdftk ./licenses/files/2017_Antrag_Einzelgenehmigung_ausfuellbar.pdf dump_data_fields
 
-PDFTK_CANDIDATES = ['/opt/homebrew/bin/pdftk', '/usr/bin/pdftk']
+PDFTK_CANDIDATES = [
+    shutil.which('pdftk') or 'pdftk', # found via PATH
+    '/opt/homebrew/bin/pdftk',
+    '/usr/bin/pdftk',
+    'C:\\Program Files (x86)\\PDFtk Server\\bin\\pdftk.exe'
+]
 PDFTK = None
 
 for candidate in PDFTK_CANDIDATES:

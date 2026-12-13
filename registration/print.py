@@ -9,10 +9,15 @@ import io
 import os
 import subprocess
 import tempfile
-
+import shutil
 
 # Search for the pdftk executable among possible candidates
-PDFTK_CANDIDATES = ['/opt/homebrew/bin/pdftk', '/usr/bin/pdftk', 'C:\\Program Files (x86)\\PDFtk Server\\bin\\pdftk.exe']
+PDFTK_CANDIDATES = [
+    shutil.which('pdftk') or 'pdftk', # found via PATH
+    '/opt/homebrew/bin/pdftk',
+    '/usr/bin/pdftk',
+    'C:\\Program Files (x86)\\PDFtk Server\\bin\\pdftk.exe'
+]
 PDFTK = next((c for c in PDFTK_CANDIDATES if os.path.isfile(c)), None)
 if not PDFTK:
     raise RuntimeError(f'pdftk not found in {PDFTK_CANDIDATES}')
