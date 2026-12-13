@@ -106,3 +106,4 @@ test.html
 /lib64
 /.postgres
 /.coverage
+/*/*/*/*.xlsx
