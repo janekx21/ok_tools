@@ -62,6 +62,9 @@ bin/pip install -r requirements.txt
 - Django 4.2+
 - PostgreSQL (production) / SQLite (development)
 - Redis (optional, for caching)
+- Additional applications that need to be on PATH
+  - gettext
+  - pdftk
 
 # Tests
 
